@@ -1,0 +1,47 @@
+<!-- i want to collect city name form user and fetch weather information for that city -->
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+ </head>
+ <body>
+    
+    <input type="text" id="city" placeholder="Enter city name"required>
+    <button onclick="getWeather(event)">Get Weather</button>
+    <div id="weatherInfo"></div>
+
+
+
+    <script>
+        
+    async function getWeather(event) {
+        
+        event.preventDefault();
+        const city = document.getElementById("city").value;
+        const apiKey ="b1142b13e4b048329d144505262404"
+        
+        try {
+            const response = await fetch(`https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${city}&aqi=no`);
+            if (!response.ok) {
+                throw new Error(`HTTP error! Status: ${response.status}`);
+            }
+
+            
+            const data = await response.json();
+           const weatherInfo = `
+            <h2>Weather in ${data.location.name}</h2>
+            <p>Temperature: ${data.current.temp_c} °C</p>
+            <p>Weather: ${data.current.condition.text}</p>
+            `;    
+            document.getElementById("weatherInfo").innerHTML = weatherInfo;
+        } catch (error) {
+            console.error("Error fetching weather data:", error);
+            document.getElementById("weatherInfo").innerHTML = "<p>Failed to fetch weather data. Please try again.</p>";
+        }
+    }
+    </script>
+        
+ </body>
+ </html>
